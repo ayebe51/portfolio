@@ -50,7 +50,7 @@ const PortfolioGrid = ({ initialFilter = 'all' }) => {
                     </div>
 
                     <div className="mt-4 md:mt-0 font-mono text-xs text-ink font-bold bg-white px-3 py-1.5 border-2 border-ink shadow-brutal-sm">
-                        TOTAL REPOSITORIES: 3 (100% PRODUCTION VERIFIED)
+                        TOTAL REPOSITORIES: {currentProjects.length} (100% PRODUCTION VERIFIED)
                     </div>
                 </div>
 
@@ -90,7 +90,7 @@ const PortfolioGrid = ({ initialFilter = 'all' }) => {
                 {/* Project Grid */}
                 <motion.div 
                     layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16"
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-16"
                 >
                     <AnimatePresence mode="popLayout">
                         {filteredProjects.map((project) => (

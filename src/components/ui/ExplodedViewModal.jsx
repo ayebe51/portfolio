@@ -18,6 +18,12 @@ import { useSound } from '../../context/SoundContext';
 const ExplodedViewModal = ({ isOpen, onClose, defaultSystem = "SIMMACI" }) => {
     const { playClick, playRelay } = useSound();
     const [system, setSystem] = useState(defaultSystem);
+
+    useEffect(() => {
+        if (isOpen && defaultSystem) {
+            setSystem(defaultSystem);
+        }
+    }, [isOpen, defaultSystem]);
     const [explosionFactor, setExplosionFactor] = useState(65); // 0 to 100, default 65% for immediate depth
     const [selectedLayer, setSelectedLayer] = useState(null);
 
@@ -189,6 +195,28 @@ const ExplodedViewModal = ({ isOpen, onClose, defaultSystem = "SIMMACI" }) => {
                 detail: "Immutable audit trail of every stock in/out movement. No destructive updates, enabling exact point-in-time reconstruction.",
                 metric: "100% Append-Only History"
             }
+        },
+        Keuangan: {
+            title: "LP MA'ARIF // CORE INSTITUTIONAL FINANCIAL ERP",
+            desc: "Single-core double-entry GL with Maker-Checker enforcement and BRI bank reconciliation.",
+            l1: {
+                title: "LAYER 01: VUE 3 FINANCIAL WORKSPACE & PWA",
+                tech: "Vue 3 • TypeScript • Pinia • TanStack Query • Tailwind CSS v4",
+                detail: "Executive cashflow dashboard, BRI statement classification queue, Maker-Checker journal approval, and offline HMAC-QR staff attendance PWA.",
+                metric: "52/52 Vitest + E2E"
+            },
+            l2: {
+                title: "LAYER 02: SINGLE ACCOUNTING CORE & RBAC",
+                tech: "Laravel 13 (PHP 8.3) • BCMath Money VO • Spatie RBAC (57 Perms)",
+                detail: "Routes every GL mutation through JournalPostingService with zero float casts, DEC-002 Maker-Checker gates, and COA 1210/21xx/2200 subledger isolation.",
+                metric: "0.00 GL Discrepancy"
+            },
+            l3: {
+                title: "LAYER 03: HARDENED POSTGRESQL 16 LEDGER",
+                tech: "PostgreSQL 16 • 82 Tables • 195 CHECK Constraints • 15 Triggers",
+                detail: "Enforces non-self-approval CHECK constraints, fiscal period row-locks, and append-only audit triggers verified by 939+ automated PHPUnit tests.",
+                metric: "939/939 Tests Passed"
+            }
         }
     };
 
@@ -235,7 +263,7 @@ const ExplodedViewModal = ({ isOpen, onClose, defaultSystem = "SIMMACI" }) => {
 
                         <div className="flex items-center gap-2">
                             {/* System Selectors */}
-                            {['SIMMACI', 'Koneksi', 'Kiro'].map((s) => (
+                            {['SIMMACI', 'Keuangan', 'Koneksi', 'Kiro'].map((s) => (
                                 <button
                                     key={s}
                                     type="button"

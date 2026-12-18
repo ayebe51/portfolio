@@ -53,6 +53,7 @@ const ProjectCard = ({ project, onClick }) => {
     const getSystemHighlight = (id) => {
         if (id === 1) return { sys: "Append-only Ledger (WAC/FIFO)", ui: "Sub-second Cashier & ECharts" };
         if (id === 2) return { sys: "Multi-Entity General Ledger & QR Gate", ui: "Flutter Mobile Wallet & Next.js" };
+        if (id === 4) return { sys: "Single GL Core, Maker-Checker & BCMath", ui: "Vue 3 SPA, Pinia & Tailwind CSS v4" };
         return { sys: "Tenant-Isolated 1,800+ Tests (Postgres)", ui: "React 19 SPA & Batch Docx Templater" };
     };
 

@@ -41,7 +41,14 @@ const ProjectModal = ({ project, onClose }) => {
     const getSystemName = (id) => {
         if (id === 1) return 'Kiro';
         if (id === 2) return 'Koneksi';
+        if (id === 4) return 'Keuangan';
         return 'SIMMACI';
+    };
+
+    const getStampSubtext = (id) => {
+        if (id === 4) return 'ZERO DEFECT // 939+ TESTS';
+        if (id === 3) return 'ZERO DEFECT // 1,822 TESTS';
+        return 'ZERO DEFECT // PRODUCTION';
     };
 
     return (
@@ -122,7 +129,7 @@ const ProjectModal = ({ project, onClose }) => {
                             <div className="flex-shrink-0 self-center sm:self-start">
                                 <InkStamp 
                                     text="100% CI/CD VERIFIED"
-                                    subtext="ZERO DEFECT // 1,842 TESTS"
+                                    subtext={getStampSubtext(project.id)}
                                     refCode={`AYN-PRJ-${project.id}`}
                                     color="red"
                                 />

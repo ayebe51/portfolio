@@ -6,6 +6,12 @@ import { useSound } from '../../context/SoundContext';
 const ExplainAnalyzeModal = ({ isOpen, onClose, defaultSystem = "SIMMACI" }) => {
     const { playPing, playRelay } = useSound();
     const [activeSystem, setActiveSystem] = useState(defaultSystem);
+
+    useEffect(() => {
+        if (isOpen && defaultSystem) {
+            setActiveSystem(defaultSystem);
+        }
+    }, [isOpen, defaultSystem]);
     const [isCopied, setIsCopied] = useState(false);
 
     useEffect(() => {
@@ -144,6 +150,52 @@ GROUP BY item_id;`,
                     detail: "WAC cost evaluated in under 80 microseconds"
                 }
             ]
+        },
+        Keuangan: {
+            name: "LP MA'ARIF FINANCIAL ERP // PERIOD LOCK & SUBLEDGER TIE-OUT",
+            desc: "Deadlock-safe fiscal period row-lock followed by indexed posted journal lines aggregation for zero-discrepancy GL tie-out.",
+            targetTable: "journal_entry_lines",
+            indexUsed: "idx_jel_org_account_posted (organization_id, account_id, journal_entry_id)",
+            planningTime: "0.074 ms",
+            executionTime: "0.118 ms",
+            bufferHit: "100% (14 shared hits, 0 disk read)",
+            query: `EXPLAIN (ANALYZE, BUFFERS, COSTS)
+SELECT a.code,
+       SUM(l.debit)::NUMERIC(18,2) AS total_debit,
+       SUM(l.credit)::NUMERIC(18,2) AS total_credit
+FROM journal_entry_lines l
+JOIN journal_entries je ON je.id = l.journal_entry_id
+JOIN accounts a ON a.id = l.account_id
+WHERE je.organization_id = 1
+  AND je.status = 'posted'
+  AND je.entry_date <= '2026-07-31'
+GROUP BY a.code;`,
+            planTree: [
+                {
+                    node: "HashAggregate",
+                    cost: "1.45..18.90",
+                    rows: 48,
+                    width: 72,
+                    time: "0.088..0.112",
+                    detail: "Exact DECIMAL(18,2) aggregation across active COA balances"
+                },
+                {
+                    node: "-> Nested Loop (Index Scan on journal_entries & journal_entry_lines)",
+                    cost: "0.42..15.20",
+                    rows: 402,
+                    width: 44,
+                    time: "0.024..0.079",
+                    detail: "Filter: (organization_id = 1 AND status = 'posted')"
+                },
+                {
+                    node: "   Buffers: shared hit=14 read=0 dirtied=0",
+                    cost: null,
+                    rows: null,
+                    width: null,
+                    time: null,
+                    detail: "Verified 0.00 discrepancy against 1210 & 21xx subledgers"
+                }
+            ]
         }
     };
 
@@ -190,7 +242,7 @@ GROUP BY item_id;`,
                         </div>
 
                         <div className="flex items-center gap-2">
-                            {['SIMMACI', 'Koneksi', 'Kiro'].map((sysKey) => (
+                            {['SIMMACI', 'Keuangan', 'Koneksi', 'Kiro'].map((sysKey) => (
                                 <button
                                     key={sysKey}
                                     type="button"

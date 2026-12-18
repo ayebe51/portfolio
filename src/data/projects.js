@@ -114,6 +114,38 @@ export const projectsEn = [
                 isMobile: false
             }
         ]
+    },
+    {
+        id: 4,
+        title: "LP Ma'arif Core Financial ERP — Institutional Accounting & Subledger",
+        category: "Vue 3 & Laravel 13 Financial ERP",
+        filterCategories: ["all", "frontend", "fullstack"],
+        image: "/images/projects/keuangan-maarif/dashboard.webp",
+        shortDesc: "Single-core double-entry institutional accounting ERP with strict Maker-Checker governance, BRI bank reconciliation, subledger tie-out gates, and PWA QR staff attendance.",
+        description: "An institutional core financial ERP built for LP Ma'arif NU PCNU Cilacap. Enforces a single general ledger engine (JournalPostingService) with zero-float DECIMAL(18,2)/BCMath monetary precision, service- and PostgreSQL CHECK-level Maker-Checker segregation (DEC-002), strict COA control isolation across Receivable (1210), Restricted Fund (21xx), and Unapplied Cash (2200) subledgers, automated BRI bank statement classification and reconciliation, and an offline HMAC-QR + geofenced PWA staff attendance module wired directly into payroll accrual.",
+        challenge: "Eliminating manual spreadsheet discrepancies, float rounding errors, self-approval fraud risks, and unlinked subledger-to-GL balances across multi-account institutional finances and bank statements.",
+        approach: "Engineered a decoupled Vue 3 (TypeScript, Pinia, TanStack Vue Query, Tailwind CSS v4) SPA paired with a Laravel 13 (PHP 8.3) API on PostgreSQL 16 featuring 82 tables, 195 CHECK constraints, 15 database triggers, 57 canonical RBAC permissions, and 939+ automated PHPUnit tests plus Vitest and Playwright E2E coverage.",
+        tools: ["Vue 3", "TypeScript", "Tailwind CSS v4", "Pinia", "Laravel 13", "PostgreSQL 16", "PHPUnit / Playwright"],
+        results: "Achieved 0.00 unexplained GL-to-subledger discrepancy across period close tie-out gates, 939/939 PHPUnit tests passing (7,678 assertions), 52/52 Vitest tests passing, and full live PostgreSQL 16 concurrency & adversarial security verification.",
+        demoUrl: "",
+        demoNote: "Private institutional financial ERP for LP Ma'arif NU PCNU Cilacap (323 API endpoints, 82 PostgreSQL 16 tables, 939+ automated backend tests). Live architectural walkthrough available upon technical interview request.",
+        repoType: "private",
+        repoUrl: "",
+        videoUrl: "",
+        gallery: [
+            {
+                src: "/images/projects/keuangan-maarif/journals.webp",
+                caption: "Approval & General Ledger Journals — Strict Maker-Checker (DEC-002) posting workflow, sequential journal vouchers, reversal controls, and single-core double-entry posting.",
+                alt: "LP Ma'arif Financial ERP Approval and General Ledger Journals",
+                isMobile: false
+            },
+            {
+                src: "/images/projects/keuangan-maarif/transactions.webp",
+                caption: "Bank Statement Ingestion & Classification — Automated BRI statement parsing, debit/credit mutation classification rules, and subledger-to-GL reconciliation status.",
+                alt: "LP Ma'arif Financial ERP Bank Transactions and Classification",
+                isMobile: false
+            }
+        ]
     }
 ];
 
@@ -228,6 +260,38 @@ export const projectsId = [
                 src: "/images/projects/simmaci/dashboard-admin-overview.webp",
                 caption: "Dashboard Eksekutif & Pemetaan Wilayah — monitoring terpusat untuk 270+ madrasah/sekolah, 2.000+ guru, dan 17.000+ siswa.",
                 alt: "SIMMACI Dashboard Eksekutif dan Pemetaan Wilayah",
+                isMobile: false
+            }
+        ]
+    },
+    {
+        id: 4,
+        title: "Sistem Keuangan LP Ma'arif NU — Core Financial ERP & Subledger",
+        category: "Vue 3 & Laravel 13 Financial ERP",
+        filterCategories: ["all", "frontend", "fullstack"],
+        image: "/images/projects/keuangan-maarif/dashboard.webp",
+        shortDesc: "Core Financial ERP double-entry single-core dengan kontrol Maker-Checker ketat, rekonsiliasi rekening koran BRI, tie-out subledger ke buku besar, dan absensi staff PWA QR.",
+        description: "Sistem inti akuntansi dan keuangan lembaga yang dirancang untuk LP Ma'arif NU PCNU Cilacap. Menerapkan satu mesin buku besar kanonis (JournalPostingService) dengan presisi moneter DECIMAL(18,2)/BCMath tanpa float, pemisahan wewenang Maker-Checker di level Service maupun PostgreSQL CHECK constraint (DEC-002), isolasi kontrol COA untuk subledger Piutang Madrasah (1210), Dana Terikat (21xx), dan Titipan/Unapplied Cash (2200), klasifikasi & rekonsiliasi otomatis rekening koran BRI, serta modul absensi staff PWA berbasis QR HMAC offline dan geofencing yang terhubung langsung ke akrual honor.",
+        challenge: "Menghilangkan selisih pencatatan manual spreadsheet, galat pembulatan floating-point, risiko fraud self-approval, dan ketidaksinkronan antara subledger dengan buku besar lintas rekening lembaga.",
+        approach: "Membangun antarmuka Vue 3 SPA (TypeScript, Pinia, TanStack Vue Query, Tailwind CSS v4) terpisah dengan backend API Laravel 13 (PHP 8.3) pada PostgreSQL 16 yang mencakup 82 tabel, 195 CHECK constraints, 15 database trigger, 57 permission RBAC kanonis, serta 939+ automated PHPUnit tests ditambah Vitest dan Playwright E2E.",
+        tools: ["Vue 3", "TypeScript", "Tailwind CSS v4", "Pinia", "Laravel 13", "PostgreSQL 16", "PHPUnit / Playwright"],
+        results: "Mencapai nol selisih (0,00 discrepancy) pada gerbang tie-out tutup periode buku besar dan subledger, 939/939 test PHPUnit lulus (7.678 assertions), 52/52 Vitest lulus, serta terverifikasi penuh pada uji keamanan adversarial dan konkurensi PostgreSQL 16.",
+        demoUrl: "",
+        demoNote: "Sistem ERP keuangan internal privat milik LP Ma'arif NU PCNU Cilacap (323 endpoint API, 82 tabel PostgreSQL 16, 939+ automated test backend). Walkthrough arsitektur dan demo sandbox tersedia berdasarkan permintaan interview teknis.",
+        repoType: "private",
+        repoUrl: "",
+        videoUrl: "",
+        gallery: [
+            {
+                src: "/images/projects/keuangan-maarif/journals.webp",
+                caption: "Approval & Jurnal Umum — Alur persetujuan Maker-Checker ketat (DEC-002), penomoran voucher sekuensial, kontrol jurnal balik, dan posting double-entry single-core.",
+                alt: "Sistem Keuangan LP Ma'arif Approval dan Daftar Jurnal Umum",
+                isMobile: false
+            },
+            {
+                src: "/images/projects/keuangan-maarif/transactions.webp",
+                caption: "Transaksi & Klasifikasi Bank — Unggah rekening koran BRI, aturan klasifikasi mutasi debit/kredit otomatis, dan status rekonsiliasi buku besar secara real-time.",
+                alt: "Sistem Keuangan LP Ma'arif Transaksi dan Klasifikasi Rekening Bank",
                 isMobile: false
             }
         ]

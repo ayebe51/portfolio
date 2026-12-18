@@ -64,6 +64,16 @@ const CommandPalette = ({ isOpen, onClose, onOpenCV, onOpenCLI }) => {
                 onClose();
             }
         },
+        {
+            id: 'proj-keuangan',
+            group: t.projects,
+            icon: FiFolder,
+            title: "LP Ma'arif Financial ERP — Core Double-Entry GL & Maker-Checker",
+            action: () => {
+                window.location.hash = '#portfolio';
+                onClose();
+            }
+        },
         // Architecture
         {
             id: 'arch-pipeline',
